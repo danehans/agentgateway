@@ -241,6 +241,7 @@ async fn apply_request_policies(
 	request_protocol: RequestProtocol,
 	rp: &mut ResponsePolicies,
 ) -> Result<Option<Arc<retry::Policy>>, ProxyError> {
+	req.extensions_mut().remove::<cel::SubstrateContext>();
 	// TODO we only need allow policies to be timeout-aware because we odn't have
 	// a unified timeout guard that applies during policy evalutation
 	rp.timeout = pol.timeout.select("timeout", req).as_deref().cloned();
