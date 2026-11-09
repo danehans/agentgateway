@@ -75,6 +75,7 @@ impl ProxyError {
 			ProxyError::AuthorizationFailed
 			| ProxyError::DynamicBackendAddressDenied
 			| ProxyError::SubstrateEgressDenied(_)
+			| ProxyError::SubstrateEgressConnectDenied(_)
 			| ProxyError::SubstrateEgressUpgradeDenied(_)
 			| ProxyError::CsrfValidationFailed => ProxyResponseReason::Authorization,
 			ProxyError::BackendAuthenticationFailed(http::auth::BackendAuthError::Local(_)) => {
@@ -267,6 +268,8 @@ pub enum ProxyError {
 	#[error("{0}")]
 	SubstrateEgressDenied(String),
 	#[error("{0}")]
+	SubstrateEgressConnectDenied(&'static str),
+	#[error("{0}")]
 	SubstrateEgressUpgradeDenied(&'static str),
 	#[error("{0}")]
 	SubstrateEgressUnavailable(String),
@@ -456,6 +459,7 @@ impl ProxyError {
 			ProxyError::SubstrateIngressFailed(..) => "ingress failed",
 			ProxyError::SubstrateIngressCapacityExhausted => "no worker has room for the actor",
 			ProxyError::SubstrateEgressDenied(_) => "actor egress policy denied",
+			ProxyError::SubstrateEgressConnectDenied(reason) => return (*reason).into(),
 			ProxyError::SubstrateEgressUpgradeDenied(message) => return (*message).into(),
 			ProxyError::SubstrateEgressUnavailable(_) => "service unavailable",
 			ProxyError::RequestLimitExceeded => "request limit exceeded",
@@ -584,9 +588,9 @@ impl ProxyError {
 			ProxyError::AuthorizationFailed | ProxyError::DynamicBackendAddressDenied => {
 				StatusCode::FORBIDDEN
 			},
-			ProxyError::SubstrateEgressDenied(_) | ProxyError::SubstrateEgressUpgradeDenied(_) => {
-				StatusCode::FORBIDDEN
-			},
+			ProxyError::SubstrateEgressDenied(_)
+			| ProxyError::SubstrateEgressConnectDenied(_)
+			| ProxyError::SubstrateEgressUpgradeDenied(_) => StatusCode::FORBIDDEN,
 			ProxyError::SubstrateEgressUnavailable(_) => StatusCode::SERVICE_UNAVAILABLE,
 			ProxyError::ExternalAuthorizationFailed(status) => status.unwrap_or(StatusCode::FORBIDDEN),
 			ProxyError::DnsResolution { .. } => StatusCode::SERVICE_UNAVAILABLE,
