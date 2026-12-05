@@ -1227,6 +1227,7 @@ mod tests {
 			atespace: "demo".into(),
 			actor_name: "my-actor".into(),
 			actor_uid: Some("uid-1".into()),
+			activation_id: None,
 		};
 		let source = protos::ateapi::ActorJwtSource {
 			audiences: vec!["https://example.com".into()],
@@ -1295,6 +1296,7 @@ mod tests {
 			atespace: "demo".into(),
 			actor_name: "my-actor".into(),
 			actor_uid: Some("uid-1".into()),
+			activation_id: None,
 		};
 		let source = ActorJwtSource {
 			audiences: vec!["https://api.example.com".into()],
@@ -1391,6 +1393,7 @@ mod tests {
 			atespace: "demo".into(),
 			actor_name: "my-actor".into(),
 			actor_uid: Some("uid-1".into()),
+			activation_id: None,
 		};
 		let source = ClientCertificateSource {
 			source: Some(Source::CredentialProviderBundle(
@@ -1517,6 +1520,7 @@ mod tests {
 			atespace: "demo".into(),
 			actor_name: "my-actor".into(),
 			actor_uid: Some("uid-1".into()),
+			activation_id: None,
 		};
 		let fetch = |identity| {
 			policy.actor_client_certificate(
@@ -1564,6 +1568,7 @@ mod tests {
 			atespace: "demo".to_owned(),
 			actor_name: "my-actor".to_owned(),
 			actor_uid: Some("uid-1".to_owned()),
+			activation_id: None,
 		};
 		let (chain, key) = minted_actor_certificate("my-actor", true);
 		validate_actor_client_certificate(&chain, &identity).unwrap();
