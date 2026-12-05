@@ -5472,6 +5472,7 @@ async fn substrate_revocation_closes_tls_and_pooled_h2(
 				hostnames: vec!["localhost".to_owned()],
 				ports,
 				effects: None,
+				tls_effects: None,
 			}),
 			..Default::default()
 		}
@@ -6034,6 +6035,7 @@ async fn substrate_upstream_connections_follow_the_execution(#[case] trigger: &s
 					..Default::default()
 				}),
 				effects: None,
+				tls_effects: None,
 			}),
 			..Default::default()
 		}],
