@@ -188,9 +188,8 @@ impl RequestPolicyTrait for SubstrateEgress {
 			self
 				.authorize_dial(client, &identity, matched_rule, req)
 				.await
-				.map_err(|error| {
+				.inspect_err(|_| {
 					req.extensions_mut().remove::<cel::SubstrateContext>();
-					error
 				})?
 		};
 		if let Err(error) = self
