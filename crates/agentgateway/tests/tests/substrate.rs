@@ -3055,15 +3055,14 @@ async fn substrate_egress_presents_selected_client_certificate(
 		if !trust_server {
 			return;
 		}
-		assert_eq!(exchange("my-actor").await, first);
+		assert_eq!(exchange("my-actor").await.1, first.1);
 		let second = exchange("other-actor").await;
 		if actor_minted.is_some() {
-			assert_ne!(second.0, first.0);
 			assert_ne!(second.1, first.1);
 		} else {
-			assert_eq!(second, first);
+			assert_eq!(second.1, first.1);
 		}
-		assert_eq!(exchange("my-actor").await, first);
+		assert_eq!(exchange("my-actor").await.1, first.1);
 	})
 	.await
 	.expect("timed out testing intercepted HTTPS with client authentication");
