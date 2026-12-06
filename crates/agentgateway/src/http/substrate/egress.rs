@@ -185,9 +185,8 @@ impl RequestPolicyTrait for SubstrateEgress {
 			let certificate = self
 				.client_certificate(client, &identity, source)
 				.await
-				.map_err(|error| {
+				.inspect_err(|_| {
 					req.extensions_mut().remove::<cel::SubstrateContext>();
-					error
 				})?;
 			let thumbprint = certificate.leaf_sha256();
 			req.extensions_mut().insert(certificate);

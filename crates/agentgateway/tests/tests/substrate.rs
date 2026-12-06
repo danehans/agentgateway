@@ -2722,10 +2722,10 @@ async fn substrate_egress_presents_selected_client_certificate(
 
 	#[async_trait::async_trait]
 	impl ateapimock::Handler for Issuer {
-		async fn get_actor(&mut self, req: &api::GetActorRequest) -> Result<Actor, tonic::Status> {
+		async fn get_actor(&mut self, _req: &api::GetActorRequest) -> Result<Actor, tonic::Status> {
 			Ok(Actor {
 				metadata: Some(ResourceMetadata {
-					uid: req.actor.as_ref().unwrap().name.clone(),
+					uid: "uid-1".to_owned(),
 					..Default::default()
 				}),
 				status: Some(ActorStatus {
