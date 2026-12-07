@@ -2228,9 +2228,12 @@ async fn open_named_actor_egress_tunnel(
 		Some(TLSConnectionInfo {
 			src_identity: Some(TlsInfo {
 				certificate: Some(
-					actor_certificate(&format!(
-						"spiffe://substrate-actor.local/worker-for-actor/demo/{actor}"
-					))
+					actor_certificate_for(
+						actor,
+						&format!("spiffe://substrate-actor.local/worker-for-actor/demo/{actor}"),
+						Some("uid-1"),
+						None,
+					)
 					.into(),
 				),
 				..Default::default()
